@@ -17,8 +17,38 @@ class RelativeRanks {
 public:
     std::vector<std::string> findRelativeRanks(std::vector<int>& score) {
         // TODO: Implement the function
-        std::vector<std::string> result;
-        return result;
+
+        // assign max element = gold 
+        //make new vector
+        //i = item num count 
+
+        std::vector<std::pair<int, int>> score_pairs; //create vector of pairs to hold score and index
+        for (int i = 0; i < score.size(); i++) {
+            score_pairs.push_back({score[i], i}); //insert score and index as pair into vector, index starts at 1
+        }
+        std::sort(score_pairs.begin(), score_pairs.end(), //sort pairs from largest to smallest based on score
+                [](const auto& a, const auto& b) {
+                    return a.first > b.first;
+                });
+        
+        std::vector<std::string> new_vector; //create new string vector 
+
+        //loop through score pairs and assign ranks
+        for (int rank = 0; rank < score_pairs.size(); rank++) {
+            int index = score_pairs[rank].second; //get original index of score
+            
+            if (rank == 0) {
+                new_vector[index] = "Gold";
+            } else if (rank == 1) {
+                new_vector[index] = "Silver";
+            } else if (rank == 2) {
+                new_vector[index] = "Bronze";
+            } else {
+                new_vector[index] = std::to_string(rank + 1);
+            }
+        }
+
+        return new_vector;
     }
 };
 
