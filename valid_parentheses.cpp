@@ -23,23 +23,17 @@
 // Stacks: add to the back, remove from the top
 //why stacks??
 bool is_valid(std::string s) {
-    std::stack<char> bracket;
-    for (char c : s) {
-        if (c == '(' || c == '[' || c == '{') {
+    std::stack<char> bracket; //use char to deal with single characters
+    
+    for (char c : s) { //for each char in the string s
+        if (c == '(') {
             bracket.push(c);
-        } else {
-            if (bracket.empty()) return false;
-            char top = bracket.top();
-            if ((c == ')' && top == '(') ||
-                (c == ']' && top == '[') ||
-                (c == '}' && top == '{')) {
-                bracket.pop();
-            } else {
-                return false;
-            }
         }
     }
-    return bracket.empty();
+         
+    // TODO: Implement the function
+
+    return false;
 }
 
 int main(int argc, char *argv[])
