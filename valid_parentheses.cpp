@@ -24,13 +24,32 @@
 //why stacks??
 bool is_valid(std::string s) {
     std::stack<char> bracket; //use char to deal with single characters
-    
+    char one = ')';
+    char two = ']';
+    char three = '}';
+
+
+
     for (char c : s) { //for each char in the string s
         if (c == '(') {
-            bracket.push(c);
+            bracket.push(one);  
         }
+        if (c == '[') {
+            bracket.push(two);
+        }
+        if (c == '{') {
+            bracket.push(three);
+        }
+        if (bracket.top() == one || two || three) {
+            bracket.pop();
+        }
+        
     }
-         
+
+
+     //Edge casses:
+        //has to start with ({ or [
+        //has to end with }] or )  
     // TODO: Implement the function
 
     return false;
