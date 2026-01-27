@@ -1,6 +1,7 @@
 #include <queue>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 
 // Given an array of integers score, return an array of strings answer where answer[i] is one of the following:
 //   * "Gold" if score[i] is the highest in the list.
@@ -27,11 +28,11 @@ public:
             score_pairs.push_back({score[i], i}); //insert score and index as pair into vector, index starts at 1
         }
         std::sort(score_pairs.begin(), score_pairs.end(), //sort pairs from largest to smallest based on score
-                [](const auto& a, const auto& b) {
+                [](const std::pair<int, int>& a, const std::pair<int, int>& b) {
                     return a.first > b.first;
                 });
         
-        std::vector<std::string> new_vector; //create new string vector 
+        std::vector<std::string> new_vector(score.size()); //create new string vector 
 
         //loop through score pairs and assign ranks
         for (int rank = 0; rank < score_pairs.size(); rank++) {
@@ -45,11 +46,13 @@ public:
                 new_vector[index] = "Bronze";
             } else {
                 new_vector[index] = std::to_string(rank + 1);
-            }
+            
         }
+    }
 
         return new_vector;
     }
+
 };
 
 int main() {
