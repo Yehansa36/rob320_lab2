@@ -23,37 +23,30 @@
 // Stacks: add to the back, remove from the top
 //why stacks??
 bool is_valid(std::string s) {
-    std::stack<char> bracket; //use char to deal with single characters
-    char one = ')';
-    char two = ']';
-    char three = '}';
-
-
+   std::stack<char> bracket; //use char to deal with single characters
 
     for (char c : s) { //for each char in the string s
         if (c == '(') {
-            bracket.push(one);  
+            bracket.push(')');
+        } else if (c == '[') {
+            bracket.push(']');
+        } else if (c == '{') {
+            bracket.push('}');
+        } else {
+            if (bracket.empty() || bracket.top() != c) {
+                return false;
+            }
         }
-        if (c == '[') {
-            bracket.push(two);
+        bracket.pop();
         }
-        if (c == '{') {
-            bracket.push(three);
-        }
-        if (bracket.top() == one || two || three) {
-            bracket.pop();
-        }
-        
-    }
-
-
      //Edge casses:
         //has to start with ({ or [
         //has to end with }] or )  
     // TODO: Implement the function
 
-    return false;
-}
+    return bracket.empty();
+    }
+
 
 int main(int argc, char *argv[])
 {
