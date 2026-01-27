@@ -25,26 +25,26 @@
 bool is_valid(std::string s) {
    std::stack<char> bracket; //use char to deal with single characters
 
-    for (char c : s) { //for each char in the string s
-        if (c == '(') {
-            bracket.push(')');
-        } else if (c == '[') {
-            bracket.push(']');
-        } else if (c == '{') {
-            bracket.push('}');
-        } else {
-            if (bracket.empty() || bracket.top() != c) {
-                return false;
-            }
-        }
-        bracket.pop();
-        }
-     //Edge casses:
-        //has to start with ({ or [
-        //has to end with }] or )  
-    // TODO: Implement the function
+   for (std::string::size_type i = 0; i < s.size(); i++) {
+    char c = s[i];
 
-    return bracket.empty();
+    if (c == '(' || c == '{' || c == '[') {
+        bracket.push(c);
+    }
+    else {
+        if (bracket.empty()) {
+            return false;
+        }
+    char top = bracket.top();
+    if ((c == ')' && top == '(') || (c == '}' && top == '{') || (c == ']' && top == '[')) {
+        bracket.pop();
+    } else {
+        return false;
+        }
+    }
+}
+
+  return bracket.empty();
     }
 
 
