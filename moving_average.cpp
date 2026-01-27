@@ -19,16 +19,29 @@
 
 class MovingAverage {
    public:
-    MovingAverage(int window_size) {
+    MovingAverage(int window_size): size(window_size), sum(0) {}
         // TODO: Implement the constructor
-    }
+       
+    
 
     double next(int val) {
         // TODO: Implement the next function
-        return 0.0;
-    }
+        q.push(val);
+            sum += val;
+
+            if(q.size() > size) {
+                sum -= q.front();
+                q.pop();
+            }
+
+            return static_cast<double>(sum) / q.size();
+            }
+    
 
    private:
+   int size;
+   std::queue<int> q;
+   long long sum;
     // TODO: Define any necessary variables
 };
 
